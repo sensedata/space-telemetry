@@ -916,6 +916,7 @@
 
                             <tr>
                               <td class="readout amps decimal" data-telemetry-id="Z1000005" title="Z1000005" data-scale="3"></td>
+                              <!-- Each CMG's spin-motor current bullet runs to 2 A: a motor draws about 0.6 A at speed and a steady 1.6 A while re-spinning its wheel. -->
                               <td colspan="2" class="microchart bullet-chart" data-telemetry-id="Z1000005" title="Z1000005" data-capacity="2"></td>
                             </tr>
 
@@ -2077,6 +2078,7 @@
                   <tbody>
                     <tr>
                       <th>Supply Current</th>
+                      <!-- The UIA's specified peak is 8.0 A per EMU, so two suits and the IRU's 0.3 A nominal fit under 20 A (ICES 2002-01-2366, Table 9). -->
                       <td class="microchart bullet-chart" data-combine="sum" data-telemetry-ids="AIRLOCK000002,AIRLOCK000004,AIRLOCK000006" title="AIRLOCK000002,AIRLOCK000004,AIRLOCK000006" data-capacity="20"></td>
                       <td class="readout decimal amps" data-combine="sum" data-telemetry-ids="AIRLOCK000002,AIRLOCK000004,AIRLOCK000006" title="AIRLOCK000002,AIRLOCK000004,AIRLOCK000006" data-scale="3"></td>
                     </tr>
