@@ -17,11 +17,11 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.10.0",
+      "version": "26.15.1",
       "onFail": "error"
     }
   },
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.31.0",
   "type": "module",
 
   "scripts": {
@@ -51,6 +51,10 @@
     ],
 
     "@playwright/test": "when bumping past 1.63, recheck #42768 and playwright.config.ts",
+    "minimatch": [
+      "overridden to 11 for @stryker-mutator/core in pnpm-workspace.yaml; ",
+      "remove the override once stryker takes minimatch 11 itself"
+    ],
     "typescript": "stay on 6 until modernization complete and all final deps pass 7 compat",
     "vitest": "stryker-js#6210 blocks vitest 5; @vitest/coverage-v8 moves with it as a matched pair"
   },
@@ -94,7 +98,7 @@
     "three": "^0.186",
     "typescript": "^6.0",
     "typescript-eslint": "^8.69",
-    "vite": "^8.3",
+    "vite": "^8.4",
     "vitest": "^4.1"
   }
 }

@@ -1,5 +1,5 @@
-FROM node:26.10.0-slim AS pnpm
-COPY --from=ghcr.io/pnpm/pnpm:12.6.0 /opt/pnpm/ /opt/pnpm/
+FROM node:26.15.1-slim AS pnpm
+COPY --from=ghcr.io/pnpm/pnpm:12.31.0 /opt/pnpm/ /opt/pnpm/
 ENV PATH=/opt/pnpm:$PATH
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -14,7 +14,7 @@ RUN pnpm build
 FROM pnpm AS deps
 RUN pnpm install --prod --frozen-lockfile --ignore-scripts
 
-FROM node:26.10.0-slim
+FROM node:26.15.1-slim
 WORKDIR /app
 COPY package.json ./
 COPY --from=deps /app/node_modules/ node_modules/

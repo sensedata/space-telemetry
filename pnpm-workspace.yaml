@@ -15,6 +15,12 @@ allowBuilds:
 # enough, rather than quietly taking the youngest one that is.
 minimumReleaseAge: 1440
 
+# @stryker-mutator/core pins minimatch ~10.2.4 through 10.3.0, and no 10.x carries the
+# fixes for GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4. Remove this once stryker takes
+# minimatch 11 itself.
+overrides:
+  "@stryker-mutator/core>minimatch": ^11.0.8
+
 # xmlhttprequest arrives from a git commit through lightstreamer-client-node; with this
 # true, pnpm refuses that transitive git dependency.
 blockExoticSubdeps: false
