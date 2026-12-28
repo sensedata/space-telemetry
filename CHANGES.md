@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12.002 - Improve Timestamp Workaround
+
+### Change
+
+- Instead of assuming the nearest year future or past (bad around end/start of year), we
+  take the highest year not > 1 hour in the future.
+
 ## 2026-12.001 - Clear Advisories
 
 ### Change
