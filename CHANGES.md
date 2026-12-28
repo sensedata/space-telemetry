@@ -1,5 +1,32 @@
 # Changes
 
+## 2026-12.001 - Clear Advisories
+
+### Change
+
+- Bump Node from 26.10.0 to 26.15.1, in development and in the image.
+
+### Fix
+
+- Clear three critical advisories, all in build and development tooling and none in the
+  running service:
+  - Bump Vite past GHSA-p4f5-76q4-ffq7, remote code execution through a network-exposed
+    development server.
+  - Bump pnpm from 12.6.0 to 12.31.0 past GHSA-jg5c-8mvg-5wph, a path traversal that
+    writes outside the store on install.
+  - Bump cross-spawn past GHSA-ghv9-86vm-4v8m, command injection on Windows when spawning
+    batch files.
+- Bump ws to 8.23.4 past the five advisories in the running service, all high, each a
+  denial of service open to a hostile upstream: GHSA-37g9-w4hg-h9qr, GHSA-rx28-c24h-x234,
+  GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, and GHSA-25qv-j4h4-x525.
+- Clear the remaining 28 advisories, 9 high, 16 medium, and 3 low, all in build and
+  development tooling: undici, Vite, cross-spawn, fast-uri, @vitest/mocker, minimatch,
+  parse5, zod, semver, and qs. Most are denial of service or Windows-only command
+  handling.
+- Swap the clean and waste water tank levels, which each showed the other's.
+- Rescale the spin-motor current and airlock current bullet charts to fit live data.
+- Correct the GPS status "GDOP needed" to "GDOP exceeded".
+
 ## 2026-10.001 - Modernize
 
 ### Change
