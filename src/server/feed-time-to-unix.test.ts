@@ -42,6 +42,30 @@ describe("feedTimeToUnix", () => {
       1_767_227_400,
     ],
     [
+      "reads a February hour count received in December as that February",
+      24 + 42 * 24 + 12.75,
+      "2026-12-11T23:19:00Z",
+      1_770_900_300,
+    ],
+    [
+      "reads a mid-December hour count received weeks into the new year as the old year",
+      24 + 344 * 24 + 23.25,
+      "2027-01-05T10:00:00Z",
+      1_797_030_900,
+    ],
+    [
+      "reads an hour count an hour ahead of the clock as this year",
+      24 + 151 * 24 + 1,
+      "2026-06-01T00:00:00Z",
+      1_780_275_600,
+    ],
+    [
+      "reads an hour count more than an hour ahead of the clock as the previous year",
+      24 + 151 * 24 + 1.5,
+      "2026-06-01T00:00:00Z",
+      1_748_741_400,
+    ],
+    [
       "reads the first second past 2^31 - 1 unix seconds without wrapping",
       24 + 18 * 24 + 3 + 14 / 60 + 8 / 3600,
       "2038-01-19T03:15:00Z",
